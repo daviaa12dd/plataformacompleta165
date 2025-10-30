@@ -1,0 +1,27 @@
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+import path from "path";
+
+// https://vitejs.dev/config/
+export default defineConfig(({ mode }) => ({
+  server: {
+    host: "0.0.0.0",
+    port: 5000,
+    hmr: {
+      host: "0.0.0.0",
+      port: 5000,
+    },
+  },
+  plugins: [react()],
+  resolve: {
+    alias: {
+      "@": path.resolve(__dirname, "./src"),
+      "@db": path.resolve(__dirname, "./db"),
+    },
+  },
+  root: path.resolve(__dirname, "."),
+  build: {
+    outDir: path.resolve(__dirname, "./dist/public"),
+    emptyOutDir: true,
+  },
+}));
